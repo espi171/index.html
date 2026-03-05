@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CE PROG 4 — CNSC Interactive Syllabus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0D1F3C;
+  --navy2:   #162848;
+  --navy3:   #1E3560;
+  --gold:    #E8A020;
+  --gold2:   #F5C842;
+  --gold3:   #FDE8A0;
+  --green:   #2ECC8A;
+  --blue:    #4A9EFF;
+  --red:     #FF6B6B;
+  --purple:  #A78BFA;
+  --cream:   #F8F4EC;
+  --text:    #E8E4DC;
+  --muted:   rgba(232,228,220,0.5);
+  --border:  rgba(232,160,32,0.2);
+  --glass:   rgba(255,255,255,0.04);
+  --glass2:  rgba(255,255,255,0.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── BG GRID ─── */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events:none;z-index:0;
+}
+body::after {
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(74,158,255,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 5% 90%, rgba(46,204,138,0.06) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(232,160,32,0.04) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+/* ─── LAYOUT ─── */
+.shell { position:relative;z-index:1; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;
+  border-bottom:1px solid var(--border);
+  background:rgba(13,31,60,0.85);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:200;
+}
+.topbar-logo {
+  display:flex;align-items:center;gap:12px;
+}
+.logo-badge {
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:500;
+  color:var(--navy);
+}
+.logo-text { line-height:1.2; }
+.logo-text strong { font-size:0.85rem;font-weight:700;letter-spacing:0.05em; }
+.logo-text span { font-size:0.7rem;color:var(--muted);display:block; }
+
+.topbar-nav { display:flex;gap:4px; }
+.nav-tab {
+  padding:7px 16px;border-radius:6px;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:500;
+  background:transparent;color:var(--muted);
+  transition:all 0.2s;
+}
+.nav-tab:hover { color:var(--text);background:var(--glass); }
+.nav-tab.active { color:var(--gold);background:rgba(232,160,32,0.12); }
+
+.topbar-right { display:flex;align-items:center;gap:10px; }
+.pill-badge {
+  padding:4px 12px;border-radius:20px;
+  font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  background:rgba(46,204,138,0.12);border:1px solid rgba(46,204,138,0.3);color:var(--green);
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding:72px 40px 60px;
+  max-width:1200px;margin:0 auto;
+  position:relative;
+}
+.hero-eyebrow {
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:0.7rem;
+  color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero-eyebrow::before {
+  content:'';width:24px;height:1px;background:var(--gold);
+}
+.hero h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.5rem,5vw,4.2rem);
+  line-height:1.1;color:var(--cream);
+  max-width:700px;margin-bottom:16px;
+}
+.hero h1 em {
+  font-style:italic;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub {
+  font-size:1.05rem;color:var(--muted);max-width:580px;line-height:1.7;
+  margin-bottom:36px;
+}
+.hero-stats {
+  display:flex;gap:36px;flex-wrap:wrap;
+}
+.stat {
+  display:flex;flex-direction:column;gap:2px;
+}
+.stat-n {
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;color:var(--gold2);line-height:1;
+}
+.stat-l {
+  font-size:0.72rem;color:var(--muted);letter-spacing:0.05em;
+  font-family:'DM Mono',monospace;
+}
+
+/* floating code snippet */
+.hero-code {
+  position:absolute;right:40px;top:60px;
+  width:340px;
+  background:rgba(13,31,60,0.9);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,0.4);
+  animation: floatCode 4s ease-in-out infinite;
+}
+@keyframes floatCode { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.code-titlebar {
+  display:flex;align-items:center;gap:6px;
+  padding:10px 14px;
+  background:rgba(255,255,255,0.04);
+  border-bottom:1px solid var(--border);
+}
+.code-dot { width:10px;height:10px;border-radius:50%; }
+.code-filename {
+  font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);
+  margin-left:6px;
+}
+pre.hero-pre {
+  padding:16px;
+  font-family:'DM Mono',monospace;font-size:0.72rem;line-height:1.7;
+  overflow-x:auto;
+}
+.kw  { color:#A78BFA; }
+.fn  { color:#60C8FF; }
+.str { color:#86EFAC; }
+.cm  { color:#4A6080;font-style:italic; }
+.num { color:var(--gold2); }
+
+/* ─── PHASE TRACK ─── */
+.phase-track {
+  max-width:1200px;margin:0 auto;padding:0 40px 60px;
+}
+.phase-track-label {
+  font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:20px;
+}
+.phases-row {
+  display:flex;gap:0;align-items:stretch;
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+}
+.phase-seg {
+  flex:1;padding:14px 16px;cursor:pointer;
+  border-right:1px solid var(--border);
+  transition:all 0.2s;
+  position:relative;
+}
+.phase-seg:last-child{border-right:none;}
+.phase-seg:hover,.phase-seg.active {
+  background:rgba(232,160,32,0.08);
+}
+.phase-seg.active::after {
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+}
+.ps-num {
+  font-family:'DM Mono',monospace;font-size:0.6rem;
+  color:var(--muted);margin-bottom:4px;
+}
+.ps-name {
+  font-size:0.78rem;font-weight:600;color:var(--text);
+  line-height:1.3;
+}
+.ps-weeks {
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  color:var(--gold);margin-top:4px;
+}
+
+/* ─── MAIN GRID ─── */
+.main-grid {
+  max-width:1200px;margin:0 auto;padding:0 40px 80px;
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:24px;
+}
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr;padding:0 20px 60px;}
+  .hero-code{display:none;}
+  .hero{padding:48px 20px 40px;}
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {}
+.sidebar-section { margin-bottom:8px; }
+.sidebar-group-label {
+  font-family:'DM Mono',monospace;font-size:0.6rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);padding:12px 12px 6px;
+}
+.week-btn {
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:9px 12px;
+  background:transparent;border:none;border-radius:8px;
+  cursor:pointer;text-align:left;
+  transition:all 0.18s;
+  position:relative;
+}
+.week-btn:hover { background:var(--glass2); }
+.week-btn.active { background:rgba(232,160,32,0.1); }
+.week-btn.active::before {
+  content:'';
+  position:absolute;left:0;top:4px;bottom:4px;
+  width:2px;border-radius:0 2px 2px 0;
+  background:var(--gold);
+}
+.wb-num {
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  color:var(--muted);min-width:28px;
+}
+.wb-title { font-size:0.78rem;color:var(--text);line-height:1.3;flex:1; }
+.wb-tag {
+  font-size:0.58rem;font-weight:700;letter-spacing:0.08em;
+  padding:2px 6px;border-radius:3px;text-transform:uppercase;
+  flex-shrink:0;
+}
+.tag-vba    { background:rgba(74,158,255,0.15);color:var(--blue); }
+.tag-struct { background:rgba(46,204,138,0.15);color:var(--green); }
+.tag-staad  { background:rgba(167,139,250,0.15);color:var(--purple); }
+.tag-ai     { background:rgba(232,160,32,0.15);color:var(--gold); }
+.tag-api    { background:rgba(255,107,107,0.15);color:var(--red); }
+.tag-git    { background:rgba(167,139,250,0.15);color:var(--purple); }
+.tag-exam   { background:rgba(255,255,255,0.08);color:var(--muted); }
+
+/* ─── CONTENT PANEL ─── */
+.content-panel {
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  min-height:600px;
+}
+.cp-header {
+  padding:28px 32px 20px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.cp-phase-badge {
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:4px;margin-bottom:12px;
+}
+.cp-week-label {
+  font-family:'DM Mono',monospace;font-size:0.7rem;
+  color:var(--muted);margin-bottom:6px;
+}
+.cp-title {
+  font-family:'DM Serif Display',serif;
+  font-size:1.9rem;color:var(--cream);line-height:1.2;
+  margin-bottom:8px;
+}
+.cp-desc {
+  font-size:0.9rem;color:var(--muted);line-height:1.7;max-width:600px;
+}
+.cp-body { padding:28px 32px; }
+
+/* Cards row */
+.cards-row {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;margin-bottom:28px;
+}
+.info-card {
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:10px;padding:16px;
+}
+.ic-icon { font-size:1.4rem;margin-bottom:8px; }
+.ic-label {
+  font-family:'DM Mono',monospace;font-size:0.6rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.ic-val { font-size:0.88rem;font-weight:600;color:var(--text); }
+
+/* Topics */
+.section-title {
+  font-family:'DM Mono',monospace;font-size:0.68rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.topics-list { margin-bottom:24px; }
+.topic-item {
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.topic-item:last-child{border-bottom:none;}
+.ti-bullet {
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);margin-top:6px;flex-shrink:0;
+}
+.ti-text { font-size:0.88rem;color:var(--text);line-height:1.5; }
+.ti-sub { font-size:0.78rem;color:var(--muted);margin-top:2px; }
+
+/* Activities */
+.act-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;margin-bottom:24px;
+}
+.act-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:8px;padding:14px;
+  transition:all 0.2s;cursor:default;
+}
+.act-card:hover { background:rgba(255,255,255,0.06);border-color:var(--border); }
+.ac-num {
+  font-family:'DM Mono',monospace;font-size:0.6rem;
+  color:var(--gold);margin-bottom:6px;
+}
+.ac-title { font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:4px; }
+.ac-desc { font-size:0.75rem;color:var(--muted);line-height:1.5; }
+
+/* Code block */
+.code-block {
+  background:#0A1628;border:1px solid rgba(74,158,255,0.2);
+  border-radius:8px;overflow:hidden;margin-bottom:24px;
+}
+.cb-header {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  background:rgba(255,255,255,0.03);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.cb-lang {
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);
+}
+.cb-copy {
+  background:transparent;border:1px solid rgba(255,255,255,0.1);
+  border-radius:4px;padding:3px 10px;
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+}
+.cb-copy:hover{color:var(--text);border-color:var(--border);}
+pre.cb-pre {
+  padding:16px;
+  font-family:'DM Mono',monospace;font-size:0.75rem;line-height:1.8;
+  overflow-x:auto;color:var(--text);
+}
+
+/* Resources */
+.resources-row {
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;
+}
+.resource-chip {
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:20px;
+  background:var(--glass);border:1px solid var(--border);
+  font-size:0.75rem;color:var(--text);
+  text-decoration:none;transition:all 0.2s;cursor:default;
+}
+.resource-chip:hover{background:rgba(232,160,32,0.1);border-color:var(--gold);}
+.rc-icon{font-size:0.85rem;}
+
+/* Outcome tags */
+.outcomes-row { display:flex;flex-wrap:wrap;gap:8px;margin-top:20px; }
+.outcome-tag {
+  padding:5px 12px;border-radius:20px;
+  font-size:0.72rem;font-weight:600;
+  background:rgba(46,204,138,0.1);border:1px solid rgba(46,204,138,0.25);
+  color:var(--green);
+  font-family:'DM Mono',monospace;
+}
+
+/* Progress tracker */
+.progress-section {
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:12px;padding:20px;margin-bottom:24px;
+}
+.prog-row { display:flex;align-items:center;gap:12px;margin-bottom:10px; }
+.prog-row:last-child{margin-bottom:0;}
+.prog-label { font-size:0.78rem;color:var(--muted);min-width:100px; }
+.prog-bar-wrap {
+  flex:1;height:6px;background:rgba(255,255,255,0.07);
+  border-radius:3px;overflow:hidden;
+}
+.prog-bar {
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transition:width 0.6s ease;
+}
+.prog-pct {
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  color:var(--gold);min-width:32px;text-align:right;
+}
+
+/* ─── OVERVIEW PAGE ─── */
+#page-overview { display:none; }
+.overview-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+}
+.ov-card {
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:12px;padding:22px;
+  transition:all 0.2s;
+}
+.ov-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.ov-phase-num {
+  font-family:'DM Mono',monospace;font-size:0.6rem;
+  letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;
+}
+.ov-phase-title {
+  font-family:'DM Serif Display',serif;
+  font-size:1.3rem;color:var(--cream);margin-bottom:8px;
+}
+.ov-weeks {
+  font-size:0.75rem;color:var(--muted);margin-bottom:14px;
+  font-family:'DM Mono',monospace;
+}
+.ov-topics { font-size:0.82rem;color:var(--muted);line-height:1.7; }
+.ov-bar {
+  margin-top:14px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+/* ─── TOOLS PAGE ─── */
+#page-tools { display:none; }
+.tools-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.tool-card {
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:12px;padding:22px;
+  transition:all 0.22s;
+}
+.tool-card:hover{border-color:rgba(255,255,255,0.15);transform:translateY(-2px);}
+.tc-icon { font-size:2rem;margin-bottom:12px; }
+.tc-name { font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px; }
+.tc-type {
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.tc-desc { font-size:0.82rem;color:var(--muted);line-height:1.6; }
+.tc-when {
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
+  font-size:0.75rem;color:var(--text);
+}
+.tc-when strong { color:var(--gold);font-size:0.7rem;font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase; }
+
+/* ─── SCROLL ANIMATIONS ─── */
+.fade-in { opacity:0;transform:translateY(16px);transition:opacity 0.5s,transform 0.5s; }
+.fade-in.visible { opacity:1;transform:translateY(0); }
+
+/* Typing cursor */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cursor{animation:blink 1s infinite;color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-badge">CE</div>
+    <div class="logo-text">
+      <strong>CE PROG 4</strong>
+      <span>Camarines Norte State College</span>
+    </div>
+  </div>
+  <div class="topbar-nav">
+    <button class="nav-tab active" onclick="showPage('syllabus',this)">Syllabus</button>
+    <button class="nav-tab" onclick="showPage('overview',this)">Overview</button>
+    <button class="nav-tab" onclick="showPage('tools',this)">Tech Stack</button>
+  </div>
+  <div class="topbar-right">
+    <span class="pill-badge">AY 2025–2026</span>
+  </div>
+</div>
+
+<!-- ══════════════ SYLLABUS PAGE ══════════════ -->
+<div id="page-syllabus">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Computer Programming for Civil Engineers</div>
+    <h1>From <em>Excel VBA</em> to<br>AI-Powered Engineering</h1>
+    <p class="hero-sub">A hands-on course bridging classical structural computation tools — STAAD.Pro automation, VBA scripting — with modern AI coding assistants, REST APIs, and version-controlled engineering workflows.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">18</span><span class="stat-l">Weeks</span></div>
+      <div class="stat"><span class="stat-n">5</span><span class="stat-l">Phases</span></div>
+      <div class="stat"><span class="stat-n">80</span><span class="stat-l">Hours</span></div>
+      <div class="stat"><span class="stat-n">3</span><span class="stat-l">Units</span></div>
+    </div>
+
+    <!-- floating code -->
+    <div class="hero-code">
+      <div class="code-titlebar">
+        <div class="code-dot" style="background:#FF6B6B"></div>
+        <div class="code-dot" style="background:#F5C842"></div>
+        <div class="code-dot" style="background:#2ECC8A"></div>
+        <span class="code-filename">beam_ai_assist.py</span>
+      </div>
+      <pre class="hero-pre"><span class="cm"># Claude API — CE PROG 4 Project</span>
+<span class="kw">import</span> anthropic
+
+client = anthropic.<span class="fn">Anthropic</span>()
+
+<span class="kw">def</span> <span class="fn">analyze_beam</span>(span, load, section):
+  response = client.messages.<span class="fn">create</span>(
+    model=<span class="str">"claude-sonnet-4-20250514"</span>,
+    max_tokens=<span class="num">1024</span>,
+    messages=[{
+      <span class="str">"role"</span>: <span class="str">"user"</span>,
+      <span class="str">"content"</span>: <span class="fn">f</span><span class="str">"Check W{section} beam,</span>
+<span class="str">        span={span}m, load={load}kN/m"</span>
+    }]
+  )
+  <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+result = <span class="fn">analyze_beam</span>(<span class="num">8</span>, <span class="num">25</span>, <span class="str">"18x97"</span>)
+<span class="fn">print</span>(result)<span class="cursor">|</span></pre>
+    </div>
+  </div>
+
+  <!-- PHASE TRACK -->
+  <div class="phase-track">
+    <div class="phase-track-label">Learning Phases</div>
+    <div class="phases-row" id="phases-row">
+      <div class="phase-seg active" data-phase="1" onclick="selectPhase(1,this)">
+        <div class="ps-num">Phase 01</div>
+        <div class="ps-name">Programming Foundations</div>
+        <div class="ps-weeks">Weeks 1–4</div>
+      </div>
+      <div class="phase-seg" data-phase="2" onclick="selectPhase(2,this)">
+        <div class="ps-num">Phase 02</div>
+        <div class="ps-name">Structural Automation</div>
+        <div class="ps-weeks">Weeks 5–10</div>
+      </div>
+      <div class="phase-seg" data-phase="3" onclick="selectPhase(3,this)">
+        <div class="ps-num">Phase 03</div>
+        <div class="ps-name">STAAD.Pro Integration</div>
+        <div class="ps-weeks">Weeks 11–13</div>
+      </div>
+      <div class="phase-seg" data-phase="4" onclick="selectPhase(4,this)">
+        <div class="ps-num">Phase 04</div>
+        <div class="ps-name">AI Coding & APIs</div>
+        <div class="ps-weeks">Weeks 14–16</div>
+      </div>
+      <div class="phase-seg" data-phase="5" onclick="selectPhase(5,this)">
+        <div class="ps-num">Phase 05</div>
+        <div class="ps-name">Git, Repos & Capstone</div>
+        <div class="ps-weeks">Weeks 17–18</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar"></div>
+
+    <!-- CONTENT PANEL -->
+    <div class="content-panel" id="content-panel">
+      <div class="cp-header" id="cp-header"></div>
+      <div class="cp-body" id="cp-body"></div>
+    </div>
+
+  </div>
+</div><!-- end page-syllabus -->
+
+<!-- ══════════════ OVERVIEW PAGE ══════════════ -->
+<div id="page-overview" style="display:none">
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px 80px;">
+    <div class="hero-eyebrow" style="margin-bottom:16px;">Course Overview</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--cream);margin-bottom:8px;">What You'll Build</h2>
+    <p style="color:var(--muted);margin-bottom:36px;max-width:600px;line-height:1.7;">A progressive journey from fundamental programming logic to deploying AI-assisted engineering tools — every project builds toward a real, usable civil engineering application.</p>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ TOOLS PAGE ══════════════ -->
+<div id="page-tools" style="display:none">
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px 80px;">
+    <div class="hero-eyebrow" style="margin-bottom:16px;">Technology Stack</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--cream);margin-bottom:8px;">Tools of the Course</h2>
+    <p style="color:var(--muted);margin-bottom:36px;max-width:600px;line-height:1.7;">From spreadsheet automation to AI APIs — the complete toolkit a modern civil engineer-programmer uses.</p>
+    <div class="tools-grid" id="tools-grid"></div>
+  </div>
+</div>
+
+</div><!-- shell -->
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+
+const PHASES = {
+  1: { name:"Programming Foundations", weeks:[1,2,3,4], color:"var(--blue)" },
+  2: { name:"Structural Automation", weeks:[5,6,7,8,9,10], color:"var(--green)" },
+  3: { name:"STAAD.Pro Integration", weeks:[11,12,13], color:"var(--purple)" },
+  4: { name:"AI Coding & APIs", weeks:[14,15,16], color:"var(--gold)" },
+  5: { name:"Git, Repos & Capstone", weeks:[17,18], color:"var(--red)" },
+};
+
+const WEEKS = [
+  {
+    id:1, phase:1,
+    title:"Algorithms & VBA Basics",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Lay the foundation: how engineers think algorithmically, and how to speak that language in Excel VBA.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO1"],
+    topics:[
+      { text:"Algorithms and flowcharting for CE problems", sub:"Flowcharts → beam reactions, design checks" },
+      { text:"Excel object model: Workbooks, Worksheets, Ranges", sub:"Navigating the VBA IDE" },
+      { text:"Variables, data types (Double, Integer, String)", sub:"Declaring and scoping in engineering context" },
+      { text:"First macro: Hello Engineer, cell manipulation", sub:"Practical introduction to Sub and Function" },
+    ],
+    activities:[
+      { title:"Flowchart Lab", desc:"Draw flowchart for a beam reaction calculator, then trace logic step-by-step." },
+      { title:"VBA Hello Engineer", desc:"Write and run first macro — input beam span, output \"Beam OK\" message." },
+      { title:"Unit Converter", desc:"Build a kN↔kip and m↔ft converter using VBA functions." },
+    ],
+    code:`<span class="cm">' Week 1 — Simple beam reaction calculator</span>
+<span class="kw">Sub</span> <span class="fn">BeamReactions</span>()
+    <span class="kw">Dim</span> span <span class="kw">As Double</span>
+    <span class="kw">Dim</span> totalLoad <span class="kw">As Double</span>
+    <span class="kw">Dim</span> Ra <span class="kw">As Double</span>, Rb <span class="kw">As Double</span>
+
+    span      = Range(<span class="str">"B2"</span>).Value  <span class="cm">' meters</span>
+    totalLoad = Range(<span class="str">"B3"</span>).Value  <span class="cm">' kN</span>
+
+    Ra = totalLoad / <span class="num">2</span>
+    Rb = totalLoad / <span class="num">2</span>
+
+    Range(<span class="str">"B5"</span>).Value = Ra
+    Range(<span class="str">"B6"</span>).Value = Rb
+    MsgBox <span class="str">"Ra = "</span> & Ra & <span class="str">" kN"</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["Excel VBA Docs","NSCP 2015 Reference","Course Notes Ch.1"],
+  },
+  {
+    id:2, phase:1,
+    title:"Control Flow & Logic",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Teach the program to make decisions — critical for design code checks and conditional structural analysis.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO1","CO2"],
+    topics:[
+      { text:"If-Then-ElseIf-End If for design code decisions", sub:"e.g. section classification, adequacy checks" },
+      { text:"Select Case for material/section type selection", sub:"Clean branching for multiple conditions" },
+      { text:"For-Next and Do-While loops", sub:"Iterating over members, load combinations" },
+      { text:"Debugging: Breakpoints, Watch window, Immediate pane", sub:"Professional debugging workflow" },
+    ],
+    activities:[
+      { title:"Load Combination Generator", desc:"Loop through 10 load cases per NSCP, flag governing combination." },
+      { title:"Section Classifier", desc:"Select Case macro: given bf/tf, classify Compact/Non-compact/Slender." },
+      { title:"Beam Adequacy Checker", desc:"If-Then chain: check moment, shear, deflection limits in one macro." },
+    ],
+    code:`<span class="cm">' NSCP Load Combo generator</span>
+<span class="kw">Sub</span> <span class="fn">LoadCombinations</span>()
+    <span class="kw">Dim</span> D <span class="kw">As Double</span>, L <span class="kw">As Double</span>
+    <span class="kw">Dim</span> W <span class="kw">As Double</span>, maxU <span class="kw">As Double</span>
+    D = Range(<span class="str">"B2"</span>).Value
+    L = Range(<span class="str">"B3"</span>).Value
+    W = Range(<span class="str">"B4"</span>).Value
+
+    <span class="kw">Dim</span> combos(<span class="num">5</span>) <span class="kw">As Double</span>
+    combos(<span class="num">0</span>) = <span class="num">1.4</span> * D
+    combos(<span class="num">1</span>) = <span class="num">1.2</span>*D + <span class="num">1.6</span>*L
+    combos(<span class="num">2</span>) = <span class="num">1.2</span>*D + <span class="num">1.6</span>*W + L
+    combos(<span class="num">3</span>) = <span class="num">0.9</span>*D + <span class="num">1.6</span>*W
+
+    maxU = <span class="num">0</span>
+    <span class="kw">Dim</span> i <span class="kw">As Integer</span>
+    <span class="kw">For</span> i = <span class="num">0</span> <span class="kw">To</span> <span class="num">3</span>
+      <span class="kw">If</span> combos(i) > maxU <span class="kw">Then</span> maxU = combos(i)
+    <span class="kw">Next</span> i
+    Range(<span class="str">"B8"</span>).Value = maxU
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["NSCP Section 203","VBA Loop Reference","Course Notes Ch.2"],
+  },
+  {
+    id:3, phase:1,
+    title:"Arrays & Data Structures",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Manage structural data at scale — member databases, stiffness matrices, section property tables.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO1","CO2"],
+    topics:[
+      { text:"1D and 2D arrays for member/node data", sub:"Truss geometry, node coordinates" },
+      { text:"Dynamic arrays: ReDim and Preserve", sub:"Variable-size member lists" },
+      { text:"Matrix operations: multiply, transpose", sub:"Stiffness matrix basics" },
+      { text:"Excel ranges as arrays: reading entire tables", sub:"Bulk section property lookup" },
+    ],
+    activities:[
+      { title:"Section Property DB", desc:"Store W-section Ix, Sx, Zx in 2D array; lookup by section designation." },
+      { title:"Truss Geometry Input", desc:"Read node coordinates from Excel into 2D array; compute member lengths." },
+      { title:"Matrix Multiply Macro", desc:"Implement [K]{d}={F} multiplication for 2×2 stiffness example." },
+    ],
+    code:`<span class="cm">' Section property lookup from 2D array</span>
+<span class="kw">Function</span> <span class="fn">GetSectionProp</span>(secName <span class="kw">As String</span>, _
+                              prop <span class="kw">As String</span>) <span class="kw">As Double</span>
+    <span class="kw">Dim</span> db <span class="kw">As Variant</span>
+    db = Sheets(<span class="str">"Sections"</span>).Range(<span class="str">"A2:F50"</span>).Value
+    <span class="kw">Dim</span> i <span class="kw">As Integer</span>
+    <span class="kw">For</span> i = <span class="num">1</span> <span class="kw">To</span> UBound(db, <span class="num">1</span>)
+        <span class="kw">If</span> db(i, <span class="num">1</span>) = secName <span class="kw">Then</span>
+            <span class="kw">Select Case</span> prop
+                <span class="kw">Case</span> <span class="str">"Ix"</span>: GetSectionProp = db(i,<span class="num">3</span>)
+                <span class="kw">Case</span> <span class="str">"Sx"</span>: GetSectionProp = db(i,<span class="num">4</span>)
+                <span class="kw">Case</span> <span class="str">"Zx"</span>: GetSectionProp = db(i,<span class="num">5</span>)
+            <span class="kw">End Select</span>
+        <span class="kw">End If</span>
+    <span class="kw">Next</span> i
+<span class="kw">End Function</span>`,
+    codeLang:"VBA",
+    resources:["AISC Steel Manual","VBA Arrays Guide","Course Notes Ch.3"],
+  },
+  {
+    id:4, phase:1,
+    title:"Excel Object Model & Charting",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Automate Excel itself — format output, generate professional beam diagrams, build dynamic dashboards.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO2","CO3"],
+    topics:[
+      { text:"Workbook, Worksheet, Range object methods", sub:"Copy, format, print, protect via code" },
+      { text:"Generating charts programmatically", sub:"Shear force & bending moment diagrams" },
+      { text:"Named ranges and dynamic formulas", sub:"Self-updating calculation sheets" },
+      { text:"Cell formatting: colors, borders, number formats", sub:"Professional output presentation" },
+    ],
+    activities:[
+      { title:"SFD/BMD Plotter", desc:"Compute shear and moment at 20 points, auto-generate line chart with labels." },
+      { title:"Beam Schedule Formatter", desc:"Macro that reads raw data and outputs color-coded, bordered beam schedule." },
+      { title:"Dynamic Load Sheet", desc:"Named ranges + VBA to update all charts when loads change." },
+    ],
+    code:`<span class="cm">' Auto-generate SFD chart</span>
+<span class="kw">Sub</span> <span class="fn">PlotSFD</span>()
+    <span class="kw">Dim</span> ws <span class="kw">As</span> Worksheet
+    <span class="kw">Dim</span> cht <span class="kw">As</span> Chart
+    ws = Sheets(<span class="str">"Results"</span>)
+
+    <span class="cm">' Delete old chart if exists</span>
+    <span class="kw">On Error Resume Next</span>
+    ws.ChartObjects(<span class="str">"SFD"</span>).Delete
+    <span class="kw">On Error GoTo 0</span>
+
+    <span class="kw">Set</span> cht = ws.Charts.<span class="fn">Add</span>()
+    cht.ChartType = xlLine
+    cht.SetSourceData ws.Range(<span class="str">"A1:B21"</span>)
+    cht.HasTitle = <span class="kw">True</span>
+    cht.ChartTitle.Text = <span class="str">"Shear Force Diagram"</span>
+    cht.Name = <span class="str">"SFD"</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["Excel Chart Docs","VBA Objects Reference","Course Notes Ch.4"],
+  },
+  {
+    id:5, phase:2,
+    title:"Structural Calculations I — Beams",
+    tag:"struct", tagLabel:"STRUCT",
+    desc:"Apply programming to real structural analysis: continuous beams, reactions, moment envelopes.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO2","CO3"],
+    topics:[
+      { text:"Simply supported beam: reactions, SFD, BMD", sub:"Automated for any loading pattern" },
+      { text:"Continuous beam with 3 spans via Three-Moment Equation", sub:"Iterative solution in VBA" },
+      { text:"Moment envelope for multiple load patterns", sub:"Loop over patterns, track max/min" },
+      { text:"Deflection calculation and limit check", sub:"NSCP allowable deflection L/240, L/360" },
+    ],
+    activities:[
+      { title:"Continuous Beam Tool", desc:"3-span beam analyzer: input spans, loads; output tabulated reactions and moments." },
+      { title:"Deflection Checker", desc:"Compute midspan deflection, compare to L/360 limit, highlight failures." },
+      { title:"Moment Envelope", desc:"Iterate 6 NSCP load patterns, plot governing moment diagram." },
+    ],
+    code:`<span class="cm">' Midspan deflection — simply supported UDL</span>
+<span class="kw">Function</span> <span class="fn">MidspanDeflection</span>(w <span class="kw">As Double</span>, _
+    L <span class="kw">As Double</span>, E <span class="kw">As Double</span>, _
+    I <span class="kw">As Double</span>) <span class="kw">As Double</span>
+    <span class="cm">' delta = 5wL^4 / 384EI</span>
+    MidspanDeflection = (<span class="num">5</span> * w * L^<span class="num">4</span>) / _
+                        (<span class="num">384</span> * E * I)
+<span class="kw">End Function</span>
+
+<span class="kw">Sub</span> <span class="fn">CheckDeflection</span>()
+    <span class="kw">Dim</span> delta <span class="kw">As Double</span>
+    <span class="kw">Dim</span> L <span class="kw">As Double</span>
+    L = Range(<span class="str">"B2"</span>).Value
+    delta = <span class="fn">MidspanDeflection</span>( _
+        Range(<span class="str">"B3"</span>), L, <span class="num">200000</span>, Range(<span class="str">"B4"</span>))
+
+    <span class="kw">If</span> delta <= L * <span class="num">1000</span> / <span class="num">360</span> <span class="kw">Then</span>
+        Range(<span class="str">"B7"</span>).Value = <span class="str">"OK"</span>
+    <span class="kw">Else</span>
+        Range(<span class="str">"B7"</span>).Value = <span class="str">"NG — Revise"</span>
+    <span class="kw">End If</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["NSCP 2015","Steel Design Manual","Course Notes Ch.5"],
+  },
+  {
+    id:6, phase:2,
+    title:"Structural Calculations II — RC Design",
+    tag:"struct", tagLabel:"STRUCT",
+    desc:"Automate reinforced concrete design per NSCP: beams, columns, and slab thickness selection.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO2","CO3"],
+    topics:[
+      { text:"RC beam flexural design: compute As, select bar size", sub:"Singly and doubly reinforced" },
+      { text:"Shear design: Vc, Vs, stirrup spacing", sub:"Auto-compute stirrup schedule" },
+      { text:"Column interaction: axial + bending check", sub:"Simplified P-M interaction" },
+      { text:"Two-way slab thickness by minimum code table", sub:"Panel type selection, β ratio" },
+    ],
+    activities:[
+      { title:"RC Beam Design Tool", desc:"Input Mu, fc', fy; output required As, selected bar arrangement, OK/NG." },
+      { title:"Stirrup Schedule Generator", desc:"Compute Vc and Vs, output zone-based stirrup spacing schedule." },
+      { title:"Slab Thickness Selector", desc:"Input panel dimensions and support conditions; output minimum h per NSCP." },
+    ],
+    code:`<span class="cm">' RC beam — required steel area</span>
+<span class="kw">Function</span> <span class="fn">RequiredAs</span>(Mu <span class="kw">As Double</span>, fc <span class="kw">As Double</span>, _
+    fy <span class="kw">As Double</span>, b <span class="kw">As Double</span>, _
+    d <span class="kw">As Double</span>) <span class="kw">As Double</span>
+    <span class="kw">Dim</span> Rn <span class="kw">As Double</span>, rho <span class="kw">As Double</span>
+    <span class="kw">Const</span> phi = <span class="num">0.9</span>
+    Rn  = Mu * <span class="num">1E6</span> / (phi * b * d^<span class="num">2</span>)
+    rho = (<span class="num">0.85</span> * fc / fy) * _
+          (<span class="num">1</span> - Sqr(<span class="num">1</span> - <span class="num">2</span>*Rn/(<span class="num">0.85</span>*fc)))
+    RequiredAs = rho * b * d
+<span class="kw">End Function</span>`,
+    codeLang:"VBA",
+    resources:["NSCP Vol.1 2015","ACI 318-19","Course Notes Ch.6"],
+  },
+  {
+    id:7, phase:2,
+    title:"UserForms & Engineering Interfaces",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Build professional input/output GUIs — the difference between a script and a real engineering tool.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO5"],
+    topics:[
+      { text:"UserForm controls: TextBox, ComboBox, ListBox, CommandButton", sub:"Layout and event wiring" },
+      { text:"Input validation: range checks, required fields, error messages", sub:"Preventing bad engineering inputs" },
+      { text:"ComboBox for section/material database selection", sub:"Lookup from hidden data sheet" },
+      { text:"Connecting form inputs to calculation modules", sub:"Form as front-end, Sub as back-end" },
+    ],
+    activities:[
+      { title:"Beam Design Form", desc:"UserForm with span, load, material inputs; outputs results on the worksheet." },
+      { title:"Section Picker UI", desc:"ComboBox listing W-sections; on select, displays Ix, Sx, Zy, weight." },
+      { title:"Column Design Interface", desc:"P-M check form with input validation and color-coded result display." },
+    ],
+    code:`<span class="cm">' UserForm — validate and run beam design</span>
+<span class="kw">Private Sub</span> <span class="fn">btnDesign_Click</span>()
+    <span class="kw">If</span> txtSpan.Value = <span class="str">""</span> <span class="kw">Or</span> _
+       Not IsNumeric(txtSpan.Value) <span class="kw">Then</span>
+        MsgBox <span class="str">"Enter a valid span (m)"</span>, vbExclamation
+        txtSpan.SetFocus
+        <span class="kw">Exit Sub</span>
+    <span class="kw">End If</span>
+
+    <span class="kw">Dim</span> span <span class="kw">As Double</span>
+    span = CDbl(txtSpan.Value)
+
+    <span class="kw">Dim</span> As_req <span class="kw">As Double</span>
+    As_req = <span class="fn">RequiredAs</span>( _
+        CDbl(txtMu.Value), <span class="num">28</span>, <span class="num">415</span>, _
+        CDbl(txtB.Value), CDbl(txtD.Value))
+
+    lblResult.Caption = <span class="str">"As = "</span> & _
+        Format(As_req, <span class="str">"0.00"</span>) & <span class="str">" mm²"</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["VBA UserForm Guide","Course Notes Ch.7"],
+  },
+  {
+    id:8, phase:2,
+    title:"Automated Report Generation",
+    tag:"vba", tagLabel:"VBA",
+    desc:"Generate professional Word reports and PDF exports directly from your VBA calculations.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO6","CO7"],
+    topics:[
+      { text:"Word object model via VBA late binding", sub:"Open/create Word doc from Excel macro" },
+      { text:"Populate Word templates: tables, text, headings", sub:"Insert computed values into report template" },
+      { text:"Embed Excel charts and tables into Word", sub:"Copy-paste as linked objects" },
+      { text:"PDF export: PrintToPDF, ExportAsFixedFormat", sub:"Automated full-report PDF generation" },
+    ],
+    activities:[
+      { title:"Design Summary Report", desc:"Macro that opens Word template, fills in all beam design results, saves PDF." },
+      { title:"Chart Embedder", desc:"Copy SFD/BMD charts from Excel, paste as picture into Word report section." },
+      { title:"Batch Report Generator", desc:"Loop over 5 beams, generate one report per beam automatically." },
+    ],
+    code:`<span class="cm">' Generate Word report from Excel VBA</span>
+<span class="kw">Sub</span> <span class="fn">GenerateReport</span>()
+    <span class="kw">Dim</span> wdApp <span class="kw">As Object</span>
+    <span class="kw">Dim</span> wdDoc <span class="kw">As Object</span>
+    <span class="kw">Set</span> wdApp = CreateObject(<span class="str">"Word.Application"</span>)
+    wdApp.Visible = <span class="kw">True</span>
+    <span class="kw">Set</span> wdDoc = wdApp.Documents.<span class="fn">Open</span>( _
+        ThisWorkbook.Path & <span class="str">"\template.docx"</span>)
+
+    <span class="cm">' Fill bookmarks with computed values</span>
+    wdDoc.Bookmarks(<span class="str">"BeamSpan"</span>).Range.Text = _
+        Range(<span class="str">"B2"</span>).Value & <span class="str">" m"</span>
+    wdDoc.Bookmarks(<span class="str">"AsRequired"</span>).Range.Text = _
+        Range(<span class="str">"B10"</span>).Value & <span class="str">" mm²"</span>
+
+    wdDoc.<span class="fn">ExportAsFixedFormat</span> _
+        ThisWorkbook.Path & <span class="str">"\report.pdf"</span>, 17
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["Word VBA Docs","Course Notes Ch.8"],
+  },
+  {
+    id:9, phase:2,
+    title:"Midterm Review & Examination",
+    tag:"exam", tagLabel:"EXAM",
+    desc:"Consolidate Phases 1 & 2. Practical midterm: build a complete structural calculation tool from a problem statement.",
+    duration:"2 hrs review + 3 hrs practical exam",
+    outcomes:["CO1","CO2","CO3"],
+    topics:[
+      { text:"Review: VBA syntax, control flow, arrays, object model", sub:"Q&A and worked examples" },
+      { text:"Review: Structural calculations — beams, RC, connections", sub:"Common exam problem types" },
+      { text:"Practical Exam: end-to-end tool development", sub:"Given problem spec, build working tool in 3 hrs" },
+    ],
+    activities:[
+      { title:"Mock Practical", desc:"Practice session: build a simply-supported beam tool under timed conditions." },
+      { title:"Code Review", desc:"Peer review each other's Week 8 report generator for bugs and documentation." },
+      { title:"Midterm Practical Exam", desc:"Official exam: build specified structural tool, submit .xlsm + PDF output." },
+    ],
+    code:`<span class="cm">' Midterm Exam — typical problem structure</span>
+<span class="cm">' Given: beam span, UDL, section designation</span>
+<span class="cm">' Produce: reactions, moment, deflection check, report</span>
+
+<span class="kw">Sub</span> <span class="fn">MidtermSolution</span>()
+    <span class="cm">' 1. Read inputs from UserForm or sheet</span>
+    <span class="cm">' 2. Compute reactions (RA = RB = wL/2)</span>
+    <span class="cm">' 3. Compute Mmax = wL²/8</span>
+    <span class="cm">' 4. Compute delta = 5wL⁴/384EI</span>
+    <span class="cm">' 5. Check delta ≤ L/360</span>
+    <span class="cm">' 6. Plot SFD and BMD charts</span>
+    <span class="cm">' 7. Export PDF report</span>
+    MsgBox <span class="str">"Build this. Good luck!"</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["All previous notes","NSCP 2015","VBA Quick Reference"],
+  },
+  {
+    id:10, phase:2,
+    title:"Geotechnical & Hydraulic Calc Tools",
+    tag:"struct", tagLabel:"STRUCT",
+    desc:"Extend VBA automation beyond structural: earthwork volumes, bearing capacity, pipe flow calculations.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO2","CO3"],
+    topics:[
+      { text:"Bearing capacity: Terzaghi equation (general shear)", sub:"Input c, φ, γ, B, D → compute qu" },
+      { text:"Earthwork volume: Prismoidal formula with VBA", sub:"Import borehole/survey data" },
+      { text:"Manning's Equation: pipe and channel flow", sub:"Solve for Q or n iteratively" },
+      { text:"Retaining wall stability: sliding, overturning, bearing", sub:"Check all three in one macro" },
+    ],
+    activities:[
+      { title:"Bearing Capacity Tool", desc:"UserForm: input soil parameters, output qu, qa with safety factor summary." },
+      { title:"Manning's Flow Calculator", desc:"Solve for Q or depth using Newton-Raphson iteration in VBA." },
+      { title:"Retaining Wall Checker", desc:"Spreadsheet tool: input geometry and loads, output three stability checks." },
+    ],
+    code:`<span class="cm">' Manning's — solve for Q</span>
+<span class="kw">Function</span> <span class="fn">ManningsQ</span>(n <span class="kw">As Double</span>, A <span class="kw">As Double</span>, _
+    R <span class="kw">As Double</span>, S <span class="kw">As Double</span>) <span class="kw">As Double</span>
+    ManningsQ = (<span class="num">1</span> / n) * A * R^(<span class="num">2</span>/<span class="num">3</span>) * S^<span class="num">0.5</span>
+<span class="kw">End Function</span>
+
+<span class="cm">' Terzaghi bearing capacity (general shear)</span>
+<span class="kw">Function</span> <span class="fn">BearingCapacity</span>(c <span class="kw">As Double</span>, q <span class="kw">As Double</span>, _
+    gamma <span class="kw">As Double</span>, B <span class="kw">As Double</span>, _
+    Nc <span class="kw">As Double</span>, Nq <span class="kw">As Double</span>, _
+    Ngamma <span class="kw">As Double</span>) <span class="kw">As Double</span>
+    BearingCapacity = c*Nc + q*Nq + _
+                      <span class="num">0.5</span>*gamma*B*Ngamma
+<span class="kw">End Function</span>`,
+    codeLang:"VBA",
+    resources:["Das Foundation Engineering","Hydraulics by Gillesania","Course Notes Ch.10"],
+  },
+  {
+    id:11, phase:3,
+    title:"STAAD.Pro Output Parsing",
+    tag:"staad", tagLabel:"STAAD",
+    desc:"Bridge VBA with STAAD.Pro — read analysis output files and extract member forces, reactions, and displacements automatically.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO4"],
+    topics:[
+      { text:"STAAD.Pro .ANL output file structure", sub:"Understanding sections: Member Forces, Reactions, Displacements" },
+      { text:"File I/O in VBA: Open, Line Input, Close", sub:"Sequential file reading" },
+      { text:"String parsing: InStr, Mid, Split, Trim, Val", sub:"Extract numeric values from text lines" },
+      { text:"Populating Excel tables from parsed STAAD data", sub:"Member-by-member force extraction" },
+    ],
+    activities:[
+      { title:"STAAD Reaction Extractor", desc:"Parse .ANL file, extract all support reactions into a formatted Excel table." },
+      { title:"Member Force Tabulator", desc:"Loop through all members in output, extract Fx, Fy, Fz, Mx, My, Mz." },
+      { title:"Displacement Logger", desc:"Extract node displacements for all load cases, flag nodes exceeding L/300." },
+    ],
+    code:`<span class="cm">' Parse STAAD .ANL — extract support reactions</span>
+<span class="kw">Sub</span> <span class="fn">ParseSTAADReactions</span>()
+    <span class="kw">Dim</span> filePath <span class="kw">As String</span>
+    <span class="kw">Dim</span> lineText <span class="kw">As String</span>
+    <span class="kw">Dim</span> inSection <span class="kw">As Boolean</span>
+    <span class="kw">Dim</span> row <span class="kw">As Integer</span>
+
+    filePath = ThisWorkbook.Path & <span class="str">"\frame.ANL"</span>
+    row = <span class="num">2</span> : inSection = <span class="kw">False</span>
+
+    Open filePath <span class="kw">For</span> Input <span class="kw">As</span> #<span class="num">1</span>
+    <span class="kw">Do While Not</span> EOF(<span class="num">1</span>)
+        Line Input #<span class="num">1</span>, lineText
+        <span class="kw">If</span> InStr(lineText, <span class="str">"SUPPORT REACTIONS"</span>) > <span class="num">0</span> <span class="kw">Then</span>
+            inSection = <span class="kw">True</span>
+        <span class="kw">ElseIf</span> inSection <span class="kw">And</span> IsNumeric(Left(Trim(lineText),<span class="num">1</span>)) <span class="kw">Then</span>
+            <span class="kw">Dim</span> vals() <span class="kw">As String</span>
+            vals = Split(Trim(lineText))
+            Cells(row, <span class="num">1</span>).Value = vals(<span class="num">0</span>)  <span class="cm">' Node</span>
+            Cells(row, <span class="num">2</span>).Value = vals(<span class="num">1</span>)  <span class="cm">' Fx</span>
+            Cells(row, <span class="num">3</span>).Value = vals(<span class="num">2</span>)  <span class="cm">' Fy</span>
+            row = row + <span class="num">1</span>
+        <span class="kw">End If</span>
+    <span class="kw">Loop</span>
+    Close #<span class="num">1</span>
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["STAAD.Pro Tech Reference","Course Notes Ch.11"],
+  },
+  {
+    id:12, phase:3,
+    title:"STAAD.Pro Input File Generation",
+    tag:"staad", tagLabel:"STAAD",
+    desc:"Go the other direction — write STAAD .STD input files programmatically from Excel data, enabling parametric studies.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO4"],
+    topics:[
+      { text:"STAAD .STD file syntax: JOINT, MEMBER, SECTION, LOAD", sub:"Minimum viable model structure" },
+      { text:"Writing text files: Open For Output, Print #", sub:"Line-by-line STD file generation" },
+      { text:"Generating joint coordinates from Excel input", sub:"Loop over node table, write JOINT DATA" },
+      { text:"Automating multiple load cases", sub:"Loop through load table, write LOAD cases" },
+    ],
+    activities:[
+      { title:"2D Frame Generator", desc:"Input node coords and member connectivity in Excel; output valid .STD file." },
+      { title:"Load Case Writer", desc:"Macro reads load table, writes DL, LL, WL load cases to STD file automatically." },
+      { title:"Parametric Study", desc:"Loop over 5 section sizes, generate 5 .STD files, compare STAAD output results." },
+    ],
+    code:`<span class="cm">' Generate STAAD .STD file from Excel data</span>
+<span class="kw">Sub</span> <span class="fn">WriteSTAADInput</span>()
+    <span class="kw">Dim</span> f <span class="kw">As Integer</span>
+    f = FreeFile
+    Open ThisWorkbook.Path & <span class="str">"\model.STD"</span> _
+        <span class="kw">For</span> Output <span class="kw">As</span> #f
+
+    Print #f, <span class="str">"STAAD PLANE"</span>
+    Print #f, <span class="str">"START JOB INFO"</span>
+    Print #f, <span class="str">"ENGINEER DATE "</span> & Date
+    Print #f, <span class="str">"END JOB INFO"</span>
+    Print #f, <span class="str">"UNIT METER KN"</span>
+    Print #f, <span class="str">"JOINT COORDINATES"</span>
+
+    <span class="kw">Dim</span> i <span class="kw">As Integer</span>
+    <span class="kw">Dim</span> ws <span class="kw">As</span> Worksheet
+    ws = Sheets(<span class="str">"Nodes"</span>)
+    <span class="kw">For</span> i = <span class="num">2</span> <span class="kw">To</span> ws.Cells(Rows.Count,<span class="num">1</span>).End(xlUp).Row
+        Print #f, ws.Cells(i,<span class="num">1</span>) & <span class="str">" "</span> & _
+                  ws.Cells(i,<span class="num">2</span>) & <span class="str">" "</span> & _
+                  ws.Cells(i,<span class="num">3</span>)
+    <span class="kw">Next</span> i
+    Close #f
+<span class="kw">End Sub</span>`,
+    codeLang:"VBA",
+    resources:["STAAD.Pro Commands Manual","Course Notes Ch.12"],
+  },
+  {
+    id:13, phase:3,
+    title:"Python for Civil Engineers",
+    tag:"ai", tagLabel:"PYTHON",
+    desc:"Transition to Python — the lingua franca of AI tooling. Leverage libraries that Excel VBA simply cannot match.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO4","CO7"],
+    topics:[
+      { text:"Python syntax for VBA programmers: variables, loops, functions", sub:"Side-by-side VBA vs Python comparison" },
+      { text:"NumPy for matrix operations: stiffness matrices at scale", sub:"np.linalg.solve for structural systems" },
+      { text:"Pandas: reading STAAD CSV exports, data manipulation", sub:"DataFrame operations for member force tables" },
+      { text:"Matplotlib: professional engineering plots", sub:"SFD, BMD, interaction diagrams" },
+    ],
+    activities:[
+      { title:"VBA→Python Translation", desc:"Re-implement the Week 5 beam tool in Python; compare syntax side-by-side." },
+      { title:"NumPy Stiffness Solver", desc:"Assemble 4×4 stiffness matrix, solve for displacements using np.linalg.solve." },
+      { title:"Pandas STAAD Report", desc:"Load STAAD CSV output into DataFrame, filter max forces, export summary." },
+    ],
+    code:`<span class="cm"># Python equivalent — beam deflection</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="kw">def</span> <span class="fn">beam_sfd_bmd</span>(w, L, n=<span class="num">100</span>):
+    x   = np.<span class="fn">linspace</span>(<span class="num">0</span>, L, n)
+    RA  = w * L / <span class="num">2</span>
+    V   = RA - w * x          <span class="cm"># Shear</span>
+    M   = RA*x - w*x**<span class="num">2</span>/<span class="num">2</span>  <span class="cm"># Moment</span>
+    <span class="kw">return</span> x, V, M
+
+x, V, M = <span class="fn">beam_sfd_bmd</span>(w=<span class="num">25</span>, L=<span class="num">8</span>)
+
+fig, (ax1, ax2) = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">1</span>, figsize=(<span class="num">10</span>,<span class="num">6</span>))
+ax1.<span class="fn">plot</span>(x, V, color=<span class="str">'steelblue'</span>, lw=<span class="num">2</span>)
+ax1.<span class="fn">set_title</span>(<span class="str">'Shear Force Diagram'</span>)
+ax2.<span class="fn">plot</span>(x, M, color=<span class="str">'firebrick'</span>, lw=<span class="num">2</span>)
+ax2.<span class="fn">set_title</span>(<span class="str">'Bending Moment Diagram'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()`,
+    codeLang:"Python",
+    resources:["NumPy Docs","Pandas Docs","Matplotlib Gallery","Course Notes Ch.13"],
+  },
+  {
+    id:14, phase:4,
+    title:"AI Coding with Claude",
+    tag:"ai", tagLabel:"AI",
+    desc:"Use Claude as a coding collaborator — prompt engineering for structural problems, code generation, debugging, and explanation.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO7"],
+    topics:[
+      { text:"What LLMs (Large Language Models) are — and aren't", sub:"Mental model for working with AI tools correctly" },
+      { text:"Prompt engineering for engineering tasks", sub:"Specificity, context, constraints, examples" },
+      { text:"Claude as VBA debugger: paste code, describe bug", sub:"Iterative debugging workflow" },
+      { text:"AI-assisted code generation: describe problem → get code → validate", sub:"Always verify against hand calcs!" },
+    ],
+    activities:[
+      { title:"AI Debug Session", desc:"Take a buggy beam calculator, prompt Claude to identify and fix the error." },
+      { title:"Prompt Engineering Lab", desc:"Write 3 increasingly specific prompts for the same structural problem; compare outputs." },
+      { title:"AI Code Validation", desc:"Generate a retaining wall macro with Claude, then verify results against manual calc." },
+    ],
+    code:`<span class="cm"># Effective prompt for CE coding tasks</span>
+
+GOOD_PROMPT = <span class="str">"""
+You are helping a Civil Engineering student
+write VBA for Excel. Write a function that:
+
+- Computes the required steel area (As) for
+  an RC beam in tension-controlled failure
+- Inputs: Mu (kN·m), fc' (MPa), fy (MPa),
+         b (mm), d (mm)
+- Uses phi = 0.9 (NSCP 2015)
+- Returns As in mm²
+- Include comments explaining each step
+- Do NOT use external libraries
+"""</span>
+
+<span class="cm"># Always validate AI output:</span>
+<span class="cm"># 1. Run with known hand-calc values</span>
+<span class="cm"># 2. Check edge cases (zero load, min steel)</span>
+<span class="cm"># 3. Read every line — understand it</span>`,
+    codeLang:"Python (Prompt Template)",
+    resources:["Claude Docs","Anthropic Prompting Guide","Course Notes Ch.14"],
+  },
+  {
+    id:15, phase:4,
+    title:"Claude API & REST APIs",
+    tag:"api", tagLabel:"API",
+    desc:"Move beyond the chat interface — call the Claude API programmatically and integrate AI reasoning into your engineering tools.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO7"],
+    topics:[
+      { text:"What is a REST API? HTTP requests, JSON, responses", sub:"Headers, endpoints, status codes" },
+      { text:"Anthropic API: authentication, messages endpoint", sub:"API keys, model selection, max_tokens" },
+      { text:"Python requests / anthropic SDK: send and receive messages", sub:"Building a CE-specific AI assistant" },
+      { text:"Structured outputs: prompt Claude to return JSON", sub:"Parse AI response into Python dict for further use" },
+    ],
+    activities:[
+      { title:"First API Call", desc:"Write Python script calling Claude API: send a beam problem, print the AI's response." },
+      { title:"Structural Advisor Bot", desc:"Build a CLI tool: input section + loads, Claude returns adequacy reasoning." },
+      { title:"JSON Output Parser", desc:"Prompt Claude to return a JSON object with 'status', 'moment_capacity', 'recommendation'." },
+    ],
+    code:`<span class="kw">import</span> anthropic
+
+client = anthropic.<span class="fn">Anthropic</span>()  <span class="cm"># uses ANTHROPIC_API_KEY env var</span>
+
+<span class="kw">def</span> <span class="fn">check_beam_with_ai</span>(section, span, udl):
+    prompt = <span class="fn">f</span><span class="str">"""
+You are a structural engineering assistant.
+Check if a {section} steel beam is adequate for:
+- Span: {span} m
+- UDL: {udl} kN/m
+- Code: NSCP 2015 / AISC 360
+
+Return ONLY valid JSON:
+{{"adequate": true/false,
+  "moment_demand_kNm": number,
+  "moment_capacity_kNm": number,
+  "utilization_ratio": number,
+  "recommendation": "string"}}
+"""</span>
+    msg = client.messages.<span class="fn">create</span>(
+        model=<span class="str">"claude-sonnet-4-20250514"</span>,
+        max_tokens=<span class="num">512</span>,
+        messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: prompt}]
+    )
+    <span class="kw">import</span> json
+    <span class="kw">return</span> json.<span class="fn">loads</span>(msg.content[<span class="num">0</span>].text)
+
+result = <span class="fn">check_beam_with_ai</span>(<span class="str">"W18x97"</span>, <span class="num">8</span>, <span class="num">25</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"Adequate: {result['adequate']}"</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"Utilization: {result['utilization_ratio']:.0%}"</span>)`,
+    codeLang:"Python",
+    resources:["Anthropic API Docs","docs.anthropic.com","Python requests Docs","Course Notes Ch.15"],
+  },
+  {
+    id:16, phase:4,
+    title:"Building AI-Powered Engineering Tools",
+    tag:"api", tagLabel:"API",
+    desc:"Combine your CE calculations, Python, and the Claude API into a full web-ready or desktop engineering assistant.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO5","CO7"],
+    topics:[
+      { text:"Streamlit: build web apps in pure Python", sub:"Input widgets, charts, tables in minutes" },
+      { text:"Combining deterministic calcs + AI explanations", sub:"Python computes numbers; Claude explains reasoning" },
+      { text:"System prompts: giving Claude a CE persona", sub:"'You are a licensed structural engineer...'" },
+      { text:"Multi-turn conversations: chat history for iterative design", sub:"Refine design through conversation" },
+    ],
+    activities:[
+      { title:"Streamlit Beam App", desc:"Full web app: input span/load, run Python beam calc, Claude explains result." },
+      { title:"Design Explainer", desc:"App that shows calculation steps AND asks Claude to explain each step to a student." },
+      { title:"AI Design Assistant", desc:"Multi-turn chat: student describes structure, AI helps select section iteratively." },
+    ],
+    code:`<span class="kw">import</span> streamlit <span class="kw">as</span> st
+<span class="kw">import</span> anthropic
+
+st.<span class="fn">title</span>(<span class="str">"🏗 CE Beam Design Assistant"</span>)
+
+span = st.<span class="fn">number_input</span>(<span class="str">"Beam Span (m)"</span>, value=<span class="num">8.0</span>)
+udl  = st.<span class="fn">number_input</span>(<span class="str">"UDL (kN/m)"</span>, value=<span class="num">25.0</span>)
+
+<span class="kw">if</span> st.<span class="fn">button</span>(<span class="str">"Analyze with AI"</span>):
+    <span class="cm"># Deterministic calculations</span>
+    Mmax = udl * span**<span class="num">2</span> / <span class="num">8</span>
+    st.<span class="fn">metric</span>(<span class="str">"Max Moment"</span>, <span class="fn">f</span><span class="str">"{Mmax:.1f} kN·m"</span>)
+
+    <span class="cm"># AI explanation</span>
+    client = anthropic.<span class="fn">Anthropic</span>()
+    response = client.messages.<span class="fn">create</span>(
+        model=<span class="str">"claude-sonnet-4-20250514"</span>,
+        max_tokens=<span class="num">400</span>,
+        system=<span class="str">"You are a helpful structural engineering tutor."</span>,
+        messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>,
+            <span class="str">"content"</span>: <span class="fn">f</span><span class="str">"Explain the design steps for a {span}m beam with {udl}kN/m, Mmax={Mmax:.1f}kN·m"</span>}]
+    )
+    st.<span class="fn">markdown</span>(response.content[<span class="num">0</span>].text)`,
+    codeLang:"Python (Streamlit)",
+    resources:["Streamlit Docs","Anthropic SDK Docs","Course Notes Ch.16"],
+  },
+  {
+    id:17, phase:5,
+    title:"Git, GitHub & Version Control",
+    tag:"git", tagLabel:"GIT",
+    desc:"Manage your engineering code professionally — version control, collaboration, and publishing your tools for the world.",
+    duration:"2 hrs lecture + 3 hrs lab",
+    outcomes:["CO7"],
+    topics:[
+      { text:"Why version control matters for engineering code", sub:"Never lose a working version again" },
+      { text:"Git fundamentals: init, add, commit, branch, merge", sub:"Command-line and VS Code Git integration" },
+      { text:"GitHub: repositories, README, Issues, Pull Requests", sub:"Sharing and collaborating on CE tools" },
+      { text:".gitignore for engineering projects", sub:"Exclude .xlsm binaries, API keys, large data files" },
+    ],
+    activities:[
+      { title:"First Repository", desc:"Init a Git repo for your beam calculator, make 3 commits with meaningful messages." },
+      { title:"GitHub Push", desc:"Create GitHub repo, push project, write a README explaining the tool." },
+      { title:"Branch & Merge", desc:"Create 'feature/ai-integration' branch, add Claude API call, merge to main." },
+    ],
+    code:`<span class="cm"># Git workflow for CE projects</span>
+
+<span class="cm"># Initialize repo</span>
+git init ce-beam-tool
+cd ce-beam-tool
+
+<span class="cm"># First commit</span>
+git add beam_calculator.py
+git commit -m <span class="str">"feat: add simply-supported beam calculator"</span>
+
+<span class="cm"># Feature branch for AI integration</span>
+git checkout -b feature/claude-api
+<span class="cm"># ... add anthropic calls ...</span>
+git add .
+git commit -m <span class="str">"feat: add Claude API beam explanation"</span>
+git checkout main
+git merge feature/claude-api
+
+<span class="cm"># Push to GitHub</span>
+git remote add origin https://github.com/you/ce-beam-tool.git
+git push -u origin main
+
+<span class="cm"># .gitignore — protect secrets!</span>
+<span class="cm"># .env</span>
+<span class="cm"># *.xlsm</span>
+<span class="cm"># __pycache__/</span>
+<span class="cm"># .anthropic_key</span>`,
+    codeLang:"Bash",
+    resources:["Git Docs","GitHub Guides","Pro Git Book (free)","Course Notes Ch.17"],
+  },
+  {
+    id:18, phase:5,
+    title:"Capstone Project & Final Exam",
+    tag:"exam", tagLabel:"FINAL",
+    desc:"Demonstrate mastery: present a complete AI-powered civil engineering tool built with Python, the Claude API, and published on GitHub.",
+    duration:"3 hrs presentation + 2 hrs oral defense",
+    outcomes:["CO1","CO2","CO3","CO4","CO5","CO6","CO7"],
+    topics:[
+      { text:"Capstone requirements: scope, deliverables, rubric", sub:"Minimum: input UI + CE calculation + AI layer + GitHub repo" },
+      { text:"Project presentations: 10-min demo + 5-min Q&A", sub:"Show working app, not just slides" },
+      { text:"Code defense: instructor reads your code, you explain it", sub:"Understand every line you submitted" },
+      { text:"Peer evaluation and course retrospective", sub:"What worked, what to improve" },
+    ],
+    activities:[
+      { title:"Project Demo", desc:"Live demonstration of working CE tool to instructor and classmates." },
+      { title:"Code Defense", desc:"Instructor picks 3 functions from your code and asks you to explain the logic." },
+      { title:"GitHub Portfolio", desc:"Final check: clean repo with README, requirements.txt, sample output, license." },
+    ],
+    code:`<span class="cm"># Capstone project structure (example)</span>
+ce-ai-design-tool/
+├── README.md              <span class="cm"># Project overview, screenshots</span>
+├── requirements.txt       <span class="cm"># anthropic, streamlit, numpy...</span>
+├── .env.example           <span class="cm"># ANTHROPIC_API_KEY=your_key_here</span>
+├── app.py                 <span class="cm"># Streamlit front-end</span>
+├── calculations/
+│   ├── beam.py            <span class="cm"># Deterministic beam calcs</span>
+│   ├── rc_design.py       <span class="cm"># RC beam/column design</span>
+│   └── geotechnical.py    <span class="cm"># Bearing capacity, etc.</span>
+├── ai/
+│   ├── claude_advisor.py  <span class="cm"># Claude API wrapper</span>
+│   └── prompts.py         <span class="cm"># System & user prompt templates</span>
+├── staad/
+│   ├── parser.py          <span class="cm"># .ANL file reader</span>
+│   └── generator.py       <span class="cm"># .STD file writer</span>
+└── tests/
+    └── test_beam.py       <span class="cm"># Validation vs hand calcs</span>`,
+    codeLang:"Project Structure",
+    resources:["All course materials","Anthropic API Docs","GitHub","docs.anthropic.com"],
+  },
+];
+
+const TOOLS = [
+  { icon:"📊", name:"Microsoft Excel + VBA", type:"Core Tool — Phases 1–3", desc:"The workhorse of CE computation. VBA transforms Excel from a calculator into a programmable engineering environment — automate designs, parse STAAD output, generate reports.", when:"Weeks 1–12: structural calculations, UserForms, automated reporting, STAAD integration." },
+  { icon:"🏗", name:"STAAD.Pro", type:"Structural Analysis — Phase 3", desc:"Industry-standard structural analysis and design software by Bentley. In this course, you interact with STAAD programmatically — reading output files and writing input files via VBA and Python.", when:"Weeks 11–13: parse .ANL output, generate .STD input files, parametric studies." },
+  { icon:"🐍", name:"Python 3", type:"Transition Language — Phases 3–5", desc:"The language of modern engineering computation and AI integration. NumPy, Pandas, Matplotlib, and the Anthropic SDK all live here. A natural progression from VBA logic.", when:"Weeks 13–18: data analysis, AI API calls, Streamlit apps, Git." },
+  { icon:"🤖", name:"Claude (Anthropic AI)", type:"AI Coding Assistant — Phase 4", desc:"Used two ways: (1) as a coding collaborator via the web interface — debugging, explaining, generating VBA and Python code; (2) via the API — integrating AI reasoning directly into your engineering tools.", when:"Weeks 14–16: prompt engineering, code generation, API integration, AI-powered tools." },
+  { icon:"🔌", name:"Anthropic API", type:"REST API — Phase 4", desc:"The programmatic gateway to Claude. Using the Python SDK (or direct HTTP), you can call Claude from inside your own tools, pass structural data, and receive AI-generated analysis and recommendations.", when:"Weeks 15–16: build Claude-powered beam advisors, design assistants, explanation generators." },
+  { icon:"🐙", name:"Git & GitHub", type:"Version Control — Phase 5", desc:"Git tracks every change to your code; GitHub publishes it to the world. Essential for professional engineering software development, collaboration, and building a portfolio of your tools.", when:"Week 17: init repos, commit, branch, merge, push. Final project must be on GitHub." },
+  { icon:"🌐", name:"Streamlit", type:"Web App Framework — Phase 4", desc:"Build interactive web apps entirely in Python — no HTML/CSS required. Input sliders, charts, tables, and AI chat interfaces in minutes. Deploy your CE tool as a shareable URL.", when:"Week 16: combine deterministic calculations with Claude API into a live web application." },
+  { icon:"🧮", name:"NumPy / Pandas", type:"Scientific Python — Phase 3", desc:"NumPy provides matrix operations and linear algebra essential for structural analysis; Pandas handles tabular data like STAAD output CSVs and member force tables.", when:"Week 13: stiffness matrix solver, STAAD data processing, DataFrame-based reporting." },
+  { icon:"💻", name:"VS Code", type:"IDE — All Phases", desc:"Recommended code editor for Python development. Integrated Git, Python extension, Jupyter notebooks, and GitHub Copilot (optional AI autocomplete) make it the professional choice.", when:"All phases: editing Python files, running scripts, Git integration, terminal access." },
+];
+
+const OVERVIEW = [
+  { phase:1, title:"Programming Foundations", weeks:"Weeks 1–4", color:"var(--blue)", desc:"Algorithms, flowcharts, VBA syntax, control flow, arrays, Excel object model. Learn to think like a programmer using engineering problems as examples." },
+  { phase:2, title:"Structural Automation", weeks:"Weeks 5–10", color:"var(--green)", desc:"Apply code to real CE problems: beam analysis, RC design, footing sizing, geotechnical calculations, UserForms, automated Word/PDF reports." },
+  { phase:3, title:"STAAD.Pro Integration", weeks:"Weeks 11–13", color:"var(--purple)", desc:"Bridge VBA with STAAD.Pro — parse output files, generate input models, run parametric studies. Transition to Python for data processing." },
+  { phase:4, title:"AI Coding & APIs", weeks:"Weeks 14–16", color:"var(--gold)", desc:"Use Claude as a coding partner, call the Anthropic API from Python, build Streamlit web apps that combine deterministic CE calcs with AI explanation layers." },
+  { phase:5, title:"Git, Repos & Capstone", weeks:"Weeks 17–18", color:"var(--red)", desc:"Version control with Git and GitHub. Final capstone: a complete, AI-powered CE tool published on GitHub with a full README, tests, and live demo." },
+];
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let currentWeek = 1;
+let currentPhase = 1;
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+function init() {
+  buildSidebar(currentPhase);
+  renderContent(currentWeek);
+  buildOverview();
+  buildTools();
+}
+
+function buildSidebar(phase) {
+  const sidebar = document.getElementById('sidebar');
+  const phaseWeeks = WEEKS.filter(w => w.phase === phase);
+  
+  let html = `<div class="sidebar-group-label">${PHASES[phase].name}</div>`;
+  phaseWeeks.forEach(w => {
+    const active = w.id === currentWeek ? ' active' : '';
+    html += `<button class="week-btn${active}" onclick="selectWeek(${w.id})">
+      <span class="wb-num">W${String(w.id).padStart(2,'0')}</span>
+      <span class="wb-title">${w.title}</span>
+      <span class="wb-tag tag-${w.tag}">${w.tagLabel}</span>
+    </button>`;
+  });
+  sidebar.innerHTML = html;
+}
+
+function renderContent(weekId) {
+  currentWeek = weekId;
+  const w = WEEKS.find(x => x.id === weekId);
+  if (!w) return;
+
+  // Header
+  const phaseInfo = PHASES[w.phase];
+  document.getElementById('cp-header').innerHTML = `
+    <div class="cp-phase-badge" style="background:rgba(0,0,0,0.2);border:1px solid ${phaseInfo.color}40;color:${phaseInfo.color}">
+      <span style="width:6px;height:6px;border-radius:50%;background:${phaseInfo.color};display:inline-block"></span>
+      Phase ${w.phase} — ${phaseInfo.name}
+    </div>
+    <div class="cp-week-label">Week ${w.id} of 18</div>
+    <div class="cp-title">${w.title}</div>
+    <div class="cp-desc">${w.desc}</div>
+  `;
+
+  // Body
+  let body = '';
+
+  // Info cards
+  body += `<div class="cards-row">
+    <div class="info-card"><div class="ic-icon">⏱</div><div class="ic-label">Duration</div><div class="ic-val">${w.duration}</div></div>
+    <div class="info-card"><div class="ic-icon">🎯</div><div class="ic-label">Topics</div><div class="ic-val">${w.topics.length} topics</div></div>
+    <div class="info-card"><div class="ic-icon">🔬</div><div class="ic-label">Activities</div><div class="ic-val">${w.activities.length} labs</div></div>
+    <div class="info-card"><div class="ic-icon">💻</div><div class="ic-label">Language</div><div class="ic-val">${w.codeLang}</div></div>
+  </div>`;
+
+  // Topics
+  body += `<div class="section-title">Topics Covered</div><div class="topics-list">`;
+  w.topics.forEach(t => {
+    body += `<div class="topic-item">
+      <div class="ti-bullet"></div>
+      <div><div class="ti-text">${t.text}</div><div class="ti-sub">${t.sub}</div></div>
+    </div>`;
+  });
+  body += `</div>`;
+
+  // Activities
+  body += `<div class="section-title">Laboratory Activities</div><div class="act-grid">`;
+  w.activities.forEach((a,i) => {
+    body += `<div class="act-card">
+      <div class="ac-num">LAB ${String(i+1).padStart(2,'0')}</div>
+      <div class="ac-title">${a.title}</div>
+      <div class="ac-desc">${a.desc}</div>
+    </div>`;
+  });
+  body += `</div>`;
+
+  // Code sample
+  body += `<div class="section-title">Code Sample</div>
+  <div class="code-block">
+    <div class="cb-header">
+      <span class="cb-lang">${w.codeLang}</span>
+      <button class="cb-copy" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre class="cb-pre">${w.code}</pre>
+  </div>`;
+
+  // Resources
+  body += `<div class="section-title">Resources</div><div class="resources-row">`;
+  w.resources.forEach(r => {
+    body += `<span class="resource-chip"><span class="rc-icon">📎</span>${r}</span>`;
+  });
+  body += `</div>`;
+
+  // Outcomes
+  body += `<div class="section-title">Course Outcomes</div><div class="outcomes-row">`;
+  w.outcomes.forEach(o => {
+    body += `<span class="outcome-tag">${o}</span>`;
+  });
+  body += `</div>`;
+
+  document.getElementById('cp-body').innerHTML = body;
+
+  // Update sidebar highlights
+  document.querySelectorAll('.week-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  const allBtns = document.querySelectorAll('.week-btn');
+  allBtns.forEach(btn => {
+    if(btn.getAttribute('onclick') === `selectWeek(${weekId})`) btn.classList.add('active');
+  });
+}
+
+function selectWeek(id) {
+  currentWeek = id;
+  const w = WEEKS.find(x => x.id === id);
+  if(w.phase !== currentPhase) {
+    currentPhase = w.phase;
+    document.querySelectorAll('.phase-seg').forEach(s => {
+      s.classList.toggle('active', parseInt(s.dataset.phase) === currentPhase);
+    });
+    buildSidebar(currentPhase);
+  }
+  renderContent(id);
+}
+
+function selectPhase(phase, el) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-seg').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  buildSidebar(phase);
+  const firstWeek = PHASES[phase].weeks[0];
+  renderContent(firstWeek);
+}
+
+function buildOverview() {
+  const grid = document.getElementById('overview-grid');
+  grid.innerHTML = OVERVIEW.map(o => `
+    <div class="ov-card">
+      <div class="ov-phase-num">Phase ${o.phase.toString().padStart(2,'0')}</div>
+      <div class="ov-phase-title">${o.title}</div>
+      <div class="ov-weeks">${o.weeks}</div>
+      <div class="ov-topics">${o.desc}</div>
+      <div class="ov-bar" style="background:linear-gradient(90deg,${o.color},transparent)"></div>
+    </div>
+  `).join('');
+}
+
+function buildTools() {
+  const grid = document.getElementById('tools-grid');
+  grid.innerHTML = TOOLS.map(t => `
+    <div class="tool-card">
+      <div class="tc-icon">${t.icon}</div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-type">${t.type}</div>
+      <div class="tc-desc">${t.desc}</div>
+      <div class="tc-when"><strong>Used:</strong> ${t.when}</div>
+    </div>
+  `).join('');
+}
+
+function showPage(page, btn) {
+  ['syllabus','overview','tools'].forEach(p => {
+    document.getElementById('page-'+p).style.display = p === page ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('.cb-pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
